@@ -4,14 +4,14 @@ plugins {
 
 android {
     namespace 'com.example.encryptor'
-    compileSdk 33
+    compileSdk 36
 
     defaultConfig {
         applicationId 'com.yangdai.encryptor'
         minSdk 29
-        targetSdk 33
-        versionCode 9
-        versionName '9.0'
+        targetSdk 36
+        versionCode 10
+        versionName '10'
         resourceConfigurations += ["en", "de", "zh"]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
