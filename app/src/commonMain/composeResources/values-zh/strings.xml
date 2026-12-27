@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">知己</string>
+    <string name="app_name">Encryptor</string>
     <string name="tab_text">文本</string>
     <string name="tab_image">图片数据</string>
     <string name="mode_aes_encrypt">AES 加密</string>

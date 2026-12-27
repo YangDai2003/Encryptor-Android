@@ -162,7 +162,7 @@ final class IOSImageFileActions: NSObject, ImageFileActions {
     }
 
     private static func fileError(_ message: String) -> NSError {
-        NSError(domain: "ConfidantFiles", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
+        NSError(domain: "EncryptorFiles", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
     }
 }
 

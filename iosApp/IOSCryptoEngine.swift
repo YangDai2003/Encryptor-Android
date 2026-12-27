@@ -319,7 +319,7 @@ final class IOSCryptoEngine: NSObject, CryptoEngine {
     }
 
     private func cryptoError(_ message: String) -> NSError {
-        NSError(domain: "ConfidantCrypto", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
+        NSError(domain: "EncryptorCrypto", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
     private func loadSecret(account: String) throws -> String? {

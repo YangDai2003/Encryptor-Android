@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Vertrauter</string>
+    <string name="app_name">Encryptor</string>
     <string name="tab_text">Text</string>
     <string name="tab_image">Bilddaten</string>
     <string name="mode_aes_encrypt">AES verschlüsseln</string>
