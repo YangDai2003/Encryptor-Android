@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Vertrauter</string>
+    <string name="tab_text">Text</string>
+    <string name="tab_image">Bilddaten</string>
+    <string name="mode_aes_encrypt">AES verschlüsseln</string>
+    <string name="mode_aes_decrypt">AES entschlüsseln</string>
+    <string name="mode_rsa_encrypt">RSA verschlüsseln</string>
+    <string name="mode_rsa_decrypt">RSA entschlüsseln</string>
+    <string name="shared_key">Gemeinsamer 32-stelliger Schlüssel</string>
+    <string name="public_key">RSA öffentlicher Schlüssel</string>
+    <string name="private_key">RSA privater Schlüssel</string>
+    <string name="generate_id">Gemeinsamen Schlüssel erzeugen</string>
+    <string name="generate_rsa">RSA-2048-Schlüsselpaar erzeugen</string>
+    <string name="input">Eingabe</string>
+    <string name="output">Ausgabe</string>
+    <string name="encrypt">Verschlüsseln</string>
+    <string name="decrypt">Entschlüsseln</string>
+    <string name="copy">Ausgabe kopieren</string>
+    <string name="share">Ausgabe teilen</string>
+    <string name="copy_public_key">Öffentlichen Schlüssel kopieren</string>
+    <string name="share_public_key">Öffentlichen Schlüssel teilen</string>
+    <string name="image_hint">Bilddaten als Base64 oder den Inhalt einer verschlüsselten Textdatei einfügen.</string>
+    <string name="compatibility_notice">Neue Verschlüsselung nutzt AES-GCM und RSA-2048/OAEP. Ältere AES-CBC- und RSA/PKCS#1-Daten bleiben entschlüsselbar, neue Nachrichten sind jedoch nicht mit der alten App kompatibel.</string>
+    <string name="pick_image">Bild auswählen</string>
+    <string name="open_encrypted_file">Verschlüsselte Datei öffnen</string>
+    <string name="save_encrypted_file">Verschlüsselte Datei speichern</string>
+    <string name="share_encrypted_file">Verschlüsselte Datei teilen</string>
+    <string name="save_decrypted_image">Entschlüsseltes Bild speichern</string>
+    <string name="image_selected">Bild ausgewählt.</string>
+    <string name="encrypted_file_selected">Verschlüsselte Datei ausgewählt.</string>
+    <string name="encrypted_file_ready">Verschlüsselte Bilddatei ist bereit.</string>
+    <string name="decrypted_image_ready">Entschlüsseltes Bild ist bereit.</string>
+    <string name="error_invalid_key">Ungültiger Schlüssel oder Geheimtext.</string>
+</resources>
