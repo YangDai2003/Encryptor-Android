@@ -1,5 +1,57 @@
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.multiplatform'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'org.jetbrains.compose'
+}
+
+kotlin {
+    androidTarget {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+        }
+    }
+    jvm("desktop") {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+        }
+    }
+
+    listOf(iosArm64(), iosSimulatorArm64(), iosX64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "ComposeApp"
+            isStatic = true
+        }
+    }
+
+    sourceSets {
+        def commonMain = getByName('commonMain')
+        def jvmMain = maybeCreate('jvmMain')
+        jvmMain.dependsOn(commonMain)
+        getByName('androidMain').dependsOn(jvmMain)
+        getByName('desktopMain').dependsOn(jvmMain)
+
+        commonMain.dependencies {
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.material3)
+            implementation(compose.ui)
+            implementation(compose.components.resources)
+        }
+        commonTest.dependencies {
+            implementation 'org.jetbrains.kotlin:kotlin-test:2.2.20'
+        }
+        desktopTest.dependencies {
+            implementation 'org.jetbrains.kotlin:kotlin-test:2.2.20'
+            implementation 'org.jetbrains.kotlin:kotlin-test-junit:2.2.20'
+        }
+        desktopMain.dependencies {
+            implementation compose.desktop.currentOs
+        }
+        androidMain.dependencies {
+            implementation 'androidx.activity:activity-compose:1.10.1'
+        }
+    }
 }
 
 android {
@@ -13,7 +65,14 @@ android {
         versionCode 10
         versionName '10'
         resourceConfigurations += ["en", "de", "zh"]
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'src/androidMain/AndroidManifest.xml'
+            java.srcDirs = ['src/androidMain/java']
+            res.srcDirs = ['src/androidMain/res']
+        }
     }
 
     buildTypes {
@@ -28,18 +87,12 @@ android {
     }
 }
 
-dependencies {
+compose.desktop {
+    application {
+        mainClass = 'com.example.encryptor.MainKt'
+    }
+}
 
-    implementation(platform('org.jetbrains.kotlin:kotlin-bom:1.8.21'))
-    implementation 'androidx.compose.material3:material3:1.1.0-rc01'
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.9.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.6.1'
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1'
-    implementation 'androidx.navigation:navigation-fragment:2.5.3'
-    implementation 'androidx.navigation:navigation-ui:2.5.3'
-    testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+compose.resources {
+    packageOfResClass = 'com.example.encryptor.generated.resources'
 }
