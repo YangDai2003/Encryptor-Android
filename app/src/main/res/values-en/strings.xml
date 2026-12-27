@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Confidant</string>
+    <string name="app_name">Encryptor</string>
     <string name="copy">Copy</string>
     <string name="change">Switch Mode</string>
     <string name="typein">Input:</string>
@@ -13,7 +13,7 @@
     <string name="dersa">Decode ID</string>
     <string name="titel">Use Help</string>
     <string name="content">This APP uses AES256, RSA1024 and Base64 for text and image encryption.\nThe steps are:\n1) Before starting an encrypted conversation, click "Send RSA Public Key", send it to the other party.\n2) After receiving the public key, please copy and paste the public key into the input box with the word (Input), press "Switch Mode", switch to "Encode ID", and click the input box in the upper left corner to randomly generate 32-digits ID, and then click "Copy" or "Share" to send the result to the other party.\n3) After receiving the encrypted ID, paste it into the input box, adjust the mode to "Decode ID", click "Copy", and it will automatically pasted into the ID box in the upper left corner.\n4) At this time, the two parties have established one-to-one encryption (the ID is the same), and you can start a formal encrypted chat. When sending a message, turn to \"Encode\", enter the text, and click "Copy" or "Share" to send it to the other party.\n5) To decrypt the message, go to \"Decode\" and paste the text to be decrypted.</string>
-    <string name="label">Confidant-Photo Mode</string>
+    <string name="label">Encryptor-Photo Mode</string>
     <string name="share">Share</string>
     <string name="pick">Pick Photo</string>
     <string name="confirmEn">Confirm to encode</string>

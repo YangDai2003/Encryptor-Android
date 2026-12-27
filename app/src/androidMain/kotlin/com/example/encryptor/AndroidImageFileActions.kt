@@ -143,7 +143,7 @@ private fun saveImageToMediaStore(context: Context, bytes: ByteArray) {
         put(MediaStore.Images.Media.DISPLAY_NAME, "decrypted-image.$extension")
         put(MediaStore.Images.Media.MIME_TYPE, mimeType)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Confidant")
+            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Encryptor")
         }
     }
     val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)

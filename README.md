@@ -1,6 +1,6 @@
-# Confidant
+# Encryptor
 
-Confidant is a Compose Multiplatform encryption app targeting Android, iOS, and desktop (macOS, Windows, and Linux).
+Encryptor is a Compose Multiplatform encryption app targeting Android, iOS, and desktop (macOS, Windows, and Linux).
 
 ## Features
 
