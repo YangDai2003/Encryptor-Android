@@ -23,11 +23,15 @@ class AndroidSharedKeyStore(context: Context) : SharedKeyStore {
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(Cipher.DECRYPT_MODE, secretKey(), GCMParameterSpec(TAG_BITS, nonce))
             cipher.updateAAD(key.toByteArray(StandardCharsets.UTF_8))
-            return String(cipher.doFinal(bytes.copyOfRange(NONCE_LENGTH, bytes.size)), StandardCharsets.UTF_8)
+            return String(
+                cipher.doFinal(bytes.copyOfRange(NONCE_LENGTH, bytes.size)),
+                StandardCharsets.UTF_8
+            )
         }
 
         if (key != SHARED_KEY) return null
-        val legacy = preferences.getString(LEGACY_KEY, null)?.takeIf(String::isNotEmpty) ?: return null
+        val legacy =
+            preferences.getString(LEGACY_KEY, null)?.takeIf(String::isNotEmpty) ?: return null
         save(key, legacy)
         return legacy
     }

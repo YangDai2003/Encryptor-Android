@@ -90,6 +90,7 @@ import encryptor.shared.generated.resources.error_not_shared_key
 import encryptor.shared.generated.resources.generate_id
 import encryptor.shared.generated.resources.generate_rsa
 import encryptor.shared.generated.resources.hide_key
+import encryptor.shared.generated.resources.icon
 import encryptor.shared.generated.resources.image_hint
 import encryptor.shared.generated.resources.image_selected
 import encryptor.shared.generated.resources.input
@@ -140,6 +141,7 @@ import encryptor.shared.generated.resources.tab_image
 import encryptor.shared.generated.resources.tab_keys
 import encryptor.shared.generated.resources.tab_text
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 private enum class AppTab { Keys, Text, Image }
@@ -256,9 +258,8 @@ fun EncryptorApp(
                                 color = MaterialTheme.colorScheme.primaryContainer,
                             ) {
                                 Icon(
-                                    imageVector = EncryptorIcons.Lock,
+                                    painter = painterResource(Res.drawable.icon),
                                     contentDescription = null,
-                                    modifier = Modifier.padding(7.dp),
                                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 )
                             }
@@ -789,7 +790,11 @@ private fun SharedKeyFields(
                         }
                     },
                 ) {
-                    Icon(EncryptorIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(
+                        EncryptorIcons.Refresh,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.generate_id))
                 }
@@ -805,7 +810,11 @@ private fun SharedKeyFields(
                 },
                 enabled = state.text.isNotEmpty(),
             ) {
-                Icon(EncryptorIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(
+                    EncryptorIcons.ContentCopy,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.copy_shared_key))
             }
@@ -921,7 +930,11 @@ private fun KeysScreen(
                             .fillMaxWidth()
                             .height(48.dp),
                     ) {
-                        Icon(EncryptorIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(
+                            EncryptorIcons.Refresh,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(Res.string.generate_rsa))
                     }
@@ -961,19 +974,29 @@ private fun KeysScreen(
                             },
                             enabled = publicKeyState.text.isNotEmpty(),
                         ) {
-                            Icon(EncryptorIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(
+                                EncryptorIcons.ContentCopy,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(Res.string.copy_public_key))
                         }
                         OutlinedButton(
                             onClick = {
                                 if (publicKeyState.text.isNotEmpty()) {
-                                    platformActions.shareText(publicKeyState.text.toString()) { error = it }
+                                    platformActions.shareText(publicKeyState.text.toString()) {
+                                        error = it
+                                    }
                                 }
                             },
                             enabled = publicKeyState.text.isNotEmpty(),
                         ) {
-                            Icon(EncryptorIcons.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(
+                                EncryptorIcons.Share,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(Res.string.share_public_key))
                         }
@@ -1035,7 +1058,11 @@ private fun KeysScreen(
                             .fillMaxWidth()
                             .height(52.dp),
                     ) {
-                        Icon(EncryptorIcons.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(
+                            EncryptorIcons.LockOpen,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(Res.string.decrypt_and_save))
                     }
@@ -1130,7 +1157,11 @@ private fun KeysScreen(
                             .fillMaxWidth()
                             .height(52.dp),
                     ) {
-                        Icon(EncryptorIcons.Lock, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(
+                            EncryptorIcons.Lock,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(Res.string.encrypt_shared_key))
                     }
@@ -1174,11 +1205,17 @@ private fun KeysScreen(
                             OutlinedButton(
                                 onClick = {
                                     if (sentCiphertextState.text.isNotEmpty()) {
-                                        platformActions.shareText(sentCiphertextState.text.toString()) { error = it }
+                                        platformActions.shareText(sentCiphertextState.text.toString()) {
+                                            error = it
+                                        }
                                     }
                                 },
                             ) {
-                                Icon(EncryptorIcons.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Icon(
+                                    EncryptorIcons.Share,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
                                 Spacer(Modifier.width(8.dp))
                                 Text(stringResource(Res.string.share_ciphertext))
                             }
@@ -1343,7 +1380,11 @@ private fun TextEncryptionScreen(
                     },
                     enabled = outputState.text.isNotEmpty(),
                 ) {
-                    Icon(EncryptorIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(
+                        EncryptorIcons.ContentCopy,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.copy))
                 }
@@ -1355,7 +1396,11 @@ private fun TextEncryptionScreen(
                     },
                     enabled = outputState.text.isNotEmpty(),
                 ) {
-                    Icon(EncryptorIcons.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(
+                        EncryptorIcons.Share,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.share))
                 }
@@ -1436,7 +1481,11 @@ private fun ImageEncryptionScreen(
                         onFailure = { error = it },
                     )
                 }) {
-                    Icon(EncryptorIcons.Image, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(
+                        EncryptorIcons.Image,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.pick_image))
                 }
@@ -1455,7 +1504,11 @@ private fun ImageEncryptionScreen(
                         onFailure = { error = it },
                     )
                 }) {
-                    Icon(EncryptorIcons.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(
+                        EncryptorIcons.FolderOpen,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.open_encrypted_file))
                 }
@@ -1548,14 +1601,22 @@ private fun ImageEncryptionScreen(
                         FilledTonalButton(onClick = {
                             imageFiles.saveEncryptedFile(output) { error = it }
                         }) {
-                            Icon(EncryptorIcons.Save, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(
+                                EncryptorIcons.Save,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(Res.string.save_encrypted_file))
                         }
                         OutlinedButton(onClick = {
                             imageFiles.shareEncryptedFile(output) { error = it }
                         }) {
-                            Icon(EncryptorIcons.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(
+                                EncryptorIcons.Share,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(Res.string.share_encrypted_file))
                         }
@@ -1563,7 +1624,11 @@ private fun ImageEncryptionScreen(
                         FilledTonalButton(onClick = {
                             imageFiles.saveDecryptedImage(output) { error = it }
                         }) {
-                            Icon(EncryptorIcons.Save, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(
+                                EncryptorIcons.Save,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(Res.string.save_decrypted_image))
                         }

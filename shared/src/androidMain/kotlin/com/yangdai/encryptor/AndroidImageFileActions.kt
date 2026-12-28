@@ -5,18 +5,17 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.provider.MediaStore
 import android.util.Base64
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.FileProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.FileProvider
 import java.io.File
 
 @Composable
@@ -29,25 +28,28 @@ fun rememberAndroidImageFileActions(): ImageFileActions {
     var pendingText by remember { mutableStateOf("") }
     var pendingTextError by remember { mutableStateOf<((String) -> Unit)?>(null) }
 
-    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        readUri(context, uri, Base64.NO_WRAP).fold(
-            onSuccess = { imageCallback?.invoke(it) },
-            onFailure = { imageErrorCallback?.invoke(it.message ?: "Unable to read image") },
-        )
-    }
-    val textPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        readUri(context, uri, 0, asText = true).fold(
-            onSuccess = { fileCallback?.invoke(it) },
-            onFailure = { fileErrorCallback?.invoke(it.message ?: "Unable to read file") },
-        )
-    }
-    val textSaver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
-        if (uri != null) {
-            writeUri(context, uri, pendingText.toByteArray()).onFailure {
-                pendingTextError?.invoke(it.message ?: "Unable to save encrypted file")
+    val imagePicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            readUri(context, uri, Base64.NO_WRAP).fold(
+                onSuccess = { imageCallback?.invoke(it) },
+                onFailure = { imageErrorCallback?.invoke(it.message ?: "Unable to read image") },
+            )
+        }
+    val textPicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            readUri(context, uri, 0, asText = true).fold(
+                onSuccess = { fileCallback?.invoke(it) },
+                onFailure = { fileErrorCallback?.invoke(it.message ?: "Unable to read file") },
+            )
+        }
+    val textSaver =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+            if (uri != null) {
+                writeUri(context, uri, pendingText.toByteArray()).onFailure {
+                    pendingTextError?.invoke(it.message ?: "Unable to save encrypted file")
+                }
             }
         }
-    }
 
     return remember(context, imagePicker, textPicker, textSaver) {
         object : ImageFileActions {
@@ -91,7 +93,10 @@ fun rememberAndroidImageFileActions(): ImageFileActions {
                 imagePicker.launch(arrayOf("image/*"))
             }
 
-            override fun pickEncryptedFile(onSelected: (String?) -> Unit, onFailure: (String) -> Unit) {
+            override fun pickEncryptedFile(
+                onSelected: (String?) -> Unit,
+                onFailure: (String) -> Unit
+            ) {
                 fileCallback = onSelected
                 fileErrorCallback = onFailure
                 textPicker.launch(arrayOf("text/plain"))
@@ -115,7 +120,12 @@ fun rememberAndroidImageFileActions(): ImageFileActions {
     }
 }
 
-private fun readUri(context: Context, uri: Uri?, flags: Int, asText: Boolean = false): Result<String?> =
+private fun readUri(
+    context: Context,
+    uri: Uri?,
+    flags: Int,
+    asText: Boolean = false
+): Result<String?> =
     catchingException {
         if (uri == null) return@catchingException null
         val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
@@ -142,9 +152,7 @@ private fun saveImageToMediaStore(context: Context, bytes: ByteArray) {
     val values = ContentValues().apply {
         put(MediaStore.Images.Media.DISPLAY_NAME, "decrypted-image.$extension")
         put(MediaStore.Images.Media.MIME_TYPE, mimeType)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Encryptor")
-        }
+        put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Encryptor")
     }
     val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
         ?: error("Unable to create image in the photo library")
