@@ -1,9 +1,9 @@
 package com.yangdai.encryptor
 
-import java.nio.file.Files
-import java.util.Base64
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
+import java.nio.file.Files
+import java.util.Base64
 import javax.swing.JFileChooser
 import javax.swing.filechooser.FileNameExtensionFilter
 
@@ -21,9 +21,16 @@ class DesktopImageFileActions : ImageFileActions {
     }
 
     override fun pickImage(onSelected: (String?) -> Unit, onFailure: (String) -> Unit) {
-        chooseFile("Select an image", FileNameExtensionFilter("Images", "png", "jpg", "jpeg", "gif", "webp"))
+        chooseFile(
+            "Select an image",
+            FileNameExtensionFilter("Images", "png", "jpg", "jpeg", "gif", "webp")
+        )
             .fold(
-                onSuccess = { file -> onSelected(file?.readBytes()?.let(Base64.getEncoder()::encodeToString)) },
+                onSuccess = { file ->
+                    onSelected(
+                        file?.readBytes()?.let(Base64.getEncoder()::encodeToString)
+                    )
+                },
                 onFailure = { onFailure(it.message ?: "Unable to read image") },
             )
     }
@@ -48,9 +55,10 @@ class DesktopImageFileActions : ImageFileActions {
         try {
             val bytes = Base64.getMimeDecoder().decode(base64Image)
             require(imageExtension(bytes) != "bin") { "Unsupported decrypted image format" }
-            val file = chooseSaveFile("Save decrypted image", "decrypted-image.${imageExtension(bytes)}")
-                .getOrElse { throw it }
-                ?: return
+            val file =
+                chooseSaveFile("Save decrypted image", "decrypted-image.${imageExtension(bytes)}")
+                    .getOrElse { throw it }
+                    ?: return
             Files.write(file.toPath(), bytes)
         } catch (failure: Exception) {
             onFailure(failure.message ?: "Unable to save decrypted image")

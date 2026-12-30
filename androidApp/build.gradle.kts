@@ -31,8 +31,8 @@ android {
         applicationId = "com.yangdai.encryptor"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 10
-        versionName = "10"
+        versionCode = 11
+        versionName = "11"
     }
     packaging {
         resources {
@@ -41,7 +41,8 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
